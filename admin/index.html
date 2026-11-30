@@ -9,7 +9,8 @@
   <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
 </head>
 <body>
-  <!-- Decap CMS (open source). Versión fijada para evitar cambios inesperados. -->
-  <script src="https://unpkg.com/decap-cms@^3.3.0/dist/decap-cms.js"></script>
+  <!-- Decap CMS (open source). Versión exacta y huella de integridad (SRI): si el archivo del CDN cambiara, el navegador no lo ejecuta.
+       Para actualizar Decap: cambiar la versión y recalcular la huella (ver README). -->
+  <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js" integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM" crossorigin="anonymous"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -461,17 +462,19 @@ function jsonLd() {
     },
     sameAs: [`https://www.instagram.com/${datos.instagram}/`],
   };
-  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+  return `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
 }
 
 function page() {
   const url = datos.url_sitio;
   const datosJs = { tratamientos: Object.fromEntries(tratamientos.map((t) => [t.id, { n: t.nombre, d: t.descripcion }])) };
+  const scriptDatos = `window.JULIEN=${JSON.stringify(datosJs).replace(/</g, '\\u003c')};`;
   return `<!doctype html>
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${cspMeta(scriptDatos)}
 <title>${esc(datos.seo_titulo)}</title>
 <meta name="description" content="${esc(datos.seo_descripcion)}">
 <link rel="canonical" href="${esc(url)}/">
@@ -506,14 +509,36 @@ ${tiendaSec()}
 ${contactoSec()}
 </main>
 ${footer()}
-<script>window.JULIEN=${JSON.stringify(datosJs).replace(/</g, '\\u003c')};</script>
+<script>${scriptDatos}</script>
 <script src="/js/main.js?v=${BUILD_ID}" defer></script>
 </body>
 </html>`;
 }
 
+/**
+ * Política de seguridad de contenido (CSP) del sitio público: el navegador solo ejecuta los scripts
+ * del propio sitio (más el bloque de datos de esta página, identificado por su hash) y solo muestra
+ * el mapa de Google como contenido externo. No se aplica al panel (/admin), que carga Decap.
+ */
+function cspMeta(scriptInline = '') {
+  const hash = scriptInline ? ` 'sha256-${createHash('sha256').update(scriptInline).digest('base64')}'` : '';
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self'${hash}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    'frame-src https://www.google.com',
+    "form-action 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+  ].join('; ');
+  return `<meta http-equiv="Content-Security-Policy" content="${csp}">`;
+}
+
 function gracias() {
-  return `<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  return `<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${cspMeta()}
 <title>Gracias · ${esc(datos.nombre_sitio)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/css/styles.css?v=${BUILD_ID}"></head>
 <body class="page-simple"><main class="wrap simple"><img src="/img/logo-horizontal.png" alt="${esc(datos.nombre_sitio)}" width="160" height="68">
 <h1>¡Gracias!</h1><p>${esc(inicio.contacto.mensaje_ok)}</p><a class="btn btn-primary" href="/">Volver al sitio</a></main></body></html>`;

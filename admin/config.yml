@@ -12,6 +12,8 @@ backend:
   name: github
   repo: dermatologia-julien/sitio   # cuenta-de-GitHub/repositorio (privado, a nombre de Dermatología Julién)
   branch: main
+  # Permiso mínimo para un repositorio público. Si el repositorio vuelve a ser privado, cambiar a "repo".
+  auth_scope: public_repo
   # --- Las activa el build según el hosting (no editar) ---
   # base_url: https://dermatologiajulien.com.ar
   # auth_endpoint: (lo completa el build)

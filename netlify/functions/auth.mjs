@@ -114,8 +114,9 @@ export default async (req) => {
   // --- Paso 1: mandamos a GitHub ---
   const estado = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
   // "repo" es el permiso que necesita el panel para guardar cambios en un repositorio privado.
+  // Solo se aceptan los dos permisos que usa el panel; cualquier otro pedido se ignora.
   const pedido = url.searchParams.get('scope') || '';
-  const alcance = /^[a-z_:,\s]+$/.test(pedido) ? pedido : 'repo';
+  const alcance = ['repo', 'public_repo'].includes(pedido) ? pedido : 'repo';
   const destino = `https://github.com/login/oauth/authorize?${new URLSearchParams({ client_id: clientId, redirect_uri: urlRetorno, scope: alcance, state: estado })}`;
   return new Response(null, { status: 302, headers: { Location: destino, 'Set-Cookie': cookie(estado, 600), ...cabecerasPrivadas } });
 };

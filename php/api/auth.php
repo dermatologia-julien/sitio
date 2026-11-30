@@ -134,7 +134,8 @@ $estado = bin2hex(random_bytes(16));
 setcookie(COOKIE_ESTADO, $estado, ['expires' => time() + 600] + $opcionesCookie);
 
 // "repo" es el permiso que necesita el panel para guardar cambios en un repositorio privado.
-$alcance = preg_match('/^[a-z_:,\s]+$/', (string) ($_GET['scope'] ?? '')) ? (string) $_GET['scope'] : 'repo';
+// Solo se aceptan los dos permisos que usa el panel; cualquier otro pedido se ignora.
+$alcance = in_array($_GET['scope'] ?? '', ['repo', 'public_repo'], true) ? (string) $_GET['scope'] : 'repo';
 header('Location: https://github.com/login/oauth/authorize?' . http_build_query([
     'client_id' => $clientId,
     'redirect_uri' => $urlRetorno,
