@@ -5,8 +5,8 @@
     "titulo": "Evaluación, diagnóstico y un plan personalizado.",
     "texto": "En la consulta revisamos tu piel o tu cabello, llegamos a un diagnóstico y diseñamos un plan a tu medida.",
     "precio": "$80.000",
-    "boton": "Agendá tu consulta",
-    "agenda_texto": "Turnos online en Consultorio Móvil"
+    "boton": "Turno en Consultorio Móvil",
+    "boton_whatsapp": "Turno por WhatsApp"
   },
   "pasos_titulo": "Pacientes particulares: cómo reservar",
   "pasos_titulo_mobile": "Pacientes particulares",

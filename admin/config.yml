@@ -76,7 +76,7 @@ collections:
               - { label: 'Etiqueta', name: etiqueta, widget: string }
               - { label: 'Título', name: titulo, widget: string }
               - { label: 'Introducción', name: intro, widget: text }
-              - { label: 'Introducción (celular)', name: intro_mobile, widget: text }
+              - { label: 'Introducción (celular)', name: intro_mobile, widget: text, required: false, hint: 'Vacío = se usa la misma de computadora.' }
           - label: Sección "Conocé nuestros tratamientos"
             name: tratamientos
             widget: object
@@ -84,7 +84,7 @@ collections:
               - { label: 'Etiqueta', name: etiqueta, widget: string }
               - { label: 'Título', name: titulo, widget: string }
               - { label: 'Introducción', name: intro, widget: text }
-              - { label: 'Introducción (celular)', name: intro_mobile, widget: text }
+              - { label: 'Introducción (celular)', name: intro_mobile, widget: text, required: false, hint: 'Vacío = se usa la misma de computadora.' }
               - { label: 'Botón de cada tratamiento', name: cta_item, widget: string }
               - { label: 'Botón al final de cada sector', name: cta_sector, widget: string }
           - label: Franja "Tu evaluación empieza con una consulta"
@@ -321,7 +321,7 @@ collections:
               - { label: 'Texto', name: texto, widget: text }
               - { label: 'Precio', name: precio, widget: string, hint: 'Ej.: $80.000' }
               - { label: 'Botón', name: boton, widget: string }
-              - { label: 'Link a la agenda online (texto)', name: agenda_texto, widget: string, required: false, hint: 'Aparece debajo del botón. Vacío = no se muestra.' }
+              - { label: 'Botón WhatsApp', name: boton_whatsapp, widget: string, required: false, hint: 'Segundo botón, al WhatsApp de turnos. Vacío = no se muestra.' }
           - { label: 'Título de los pasos', name: pasos_titulo, widget: string, required: false }
           - { label: 'Título de los pasos (celular)', name: pasos_titulo_mobile, widget: string, required: false }
           - label: Pasos

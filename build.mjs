@@ -331,8 +331,10 @@ function turnosSec() {
         <h3>${esc(t.consulta.titulo)}</h3>
         <p class="d-only">${esc(t.consulta.texto)}</p>
         <p class="precio">Consulta particular: <strong>${esc(t.consulta.precio)}</strong></p>
-        ${btn(AGENDA, t.consulta.boton, { variant: 'light' })}
-        ${t.consulta.agenda_texto ? `<p class="agenda-link"><a class="link-under" href="${esc(AGENDA)}" ${ext}>${esc(t.consulta.agenda_texto)}</a></p>` : ''}
+        <div class="consulta-ctas">
+          ${btn(AGENDA, t.consulta.boton, { variant: 'light' })}
+          ${t.consulta.boton_whatsapp ? btn(WA_TURNOS, t.consulta.boton_whatsapp, { variant: 'outline-light', ic: 'wa' }) : ''}
+        </div>
       </div>
       <div class="turnos-info">
         ${hayPasos ? `<h3 class="eyebrow"><span class="d-only">${esc(t.pasos_titulo)}</span><span class="m-only">${esc(t.pasos_titulo_mobile || t.pasos_titulo)}</span></h3>
@@ -340,7 +342,7 @@ function turnosSec() {
         <h3 class="eyebrow">${esc(t.coberturas_titulo)}</h3>
         <ul class="coberturas">${cob}</ul>
         <p class="nota">${esc(t.coberturas_nota)}${osde} <span class="d-only">Consultas por WhatsApp a secretaría: ${esc(datos.whatsapp_turnos)}.</span></p>
-        <a class="btn btn-outline btn-block m-only-flex" href="${esc(WA_TURNOS)}" ${ext}>${icon.wa}<span>WhatsApp ${esc(datos.whatsapp_turnos)}</span></a>
+        ${t.consulta.boton_whatsapp ? '' : `<a class="btn btn-outline btn-block m-only-flex" href="${esc(WA_TURNOS)}" ${ext}>${icon.wa}<span>WhatsApp ${esc(datos.whatsapp_turnos)}</span></a>`}
       </div>
     </div>
     <div class="ubicacion">

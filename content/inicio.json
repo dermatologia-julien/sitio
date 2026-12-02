@@ -19,15 +19,15 @@
   ],
   "preocupaciones": {
     "etiqueta": "Ingresá por lo que te preocupa",
-    "titulo": "¿Qué te preocupa?",
-    "intro": "Elegí tu consulta más frecuente y te mostramos las opciones de atención. La indicación siempre depende de la evaluación médica.",
-    "intro_mobile": "Elegí tu consulta y te mostramos las opciones de atención."
+    "titulo": "¿Qué te preocupa de tu piel o tu cabello?",
+    "intro": "Descubrí las opciones de tratamiento que podemos ofrecerte según tus necesidades, con una evaluación médica personalizada.",
+    "intro_mobile": ""
   },
   "tratamientos": {
     "etiqueta": "O ingresá por el nombre del procedimiento",
     "titulo": "Conocé nuestros tratamientos",
-    "intro": "Cuatro sectores, un mismo criterio: primero evaluamos, después indicamos. No prometemos resultados ni cantidades fijas de sesiones; cada plan es individual.",
-    "intro_mobile": "Primero evaluamos, después indicamos.",
+    "intro": "Cuatro áreas de atención, un mismo compromiso: tu salud. Cada tratamiento comienza con una evaluación médica personalizada, que nos permite diseñar un plan adecuado a tus necesidades, con respaldo científico y criterio profesional.",
+    "intro_mobile": "",
     "cta_item": "Agendá tu evaluación",
     "cta_sector": "Agendá tu consulta"
   },
